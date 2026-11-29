@@ -48,6 +48,7 @@
             remote.public.ingress.enable = false;
             remote.private = {
                 vnc.enable = true;
+                vnc.auto = true;
                 streaming.enable = true;
                 streaming.moonlight = true;
                 easytier = {
