@@ -50,7 +50,7 @@
       # pwndbg.enable = true;
       wireshark.enable = true;
       yakit.enable = true;
-      # yakit.chromePath = "/run/current-system/sw/bin/brave";
+      yakit.chromePath = "/run/current-system/sw/bin/brave";
     };
 
     game={

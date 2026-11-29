@@ -20,7 +20,9 @@ in {
         kdePackages.filelight
         _7zz-rar
         peazip
+        # 备份
         squashfsTools
+        squashfuse
       ];
     };
   };
