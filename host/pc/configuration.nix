@@ -9,11 +9,10 @@
     ../common.nix
   ];
 
-  # pc 无电池: 压过 noctalia 的默认 true
   services.upower.enable = lib.mkForce false;
  
   apps.services = {
-    monitoring.enable = true;
+    # monitoring.enable = true;
     remote.private = {
       vnc.enable = true;
       streaming.enable = true;
@@ -22,7 +21,6 @@
       easytier ={
         enable = true;
         ipv4 = "10.144.144.1/24";
-        # 入口机: 把这个节点通过 CF Tunnel 暴露成 wss 中继
         relayDomain = "app.bigdogbarks.top";
       };
     };

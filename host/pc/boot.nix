@@ -3,7 +3,6 @@
   ...
 }: {
   boot = {
-    # 内核随 flake.nix 里 nixpkgs-unstable 的 pin (linux-zen 7.2.11)
     kernelPackages = pkgs.linuxKernel.packages.linux_zen;
 
 
@@ -25,46 +24,48 @@
         canTouchEfiVariables = true;
         efiSysMountPoint = "/boot/efi";
       };
+      
       grub = {
         efiSupport = true;
         useOSProber = true;
-        device = "nodev";
         configurationLimit = 5;
+        mirroredBoots = [
+          {
+            path = "/boot";
+            devices = ["nodev"];
+            efiSysMountPoint = "/boot/efi";
+            efiBootloaderId = "NixOS-xfs";
+          }
+        ];
       };
     };
   };
 
   fileSystems = {
-    "/home/VMS" = {
-      device = "/dev/disk/by-uuid/097135e3-2cfd-4630-9157-221aff11102a";
-      fsType = "btrfs";
-      options = [
-        "compress=zstd"
-        "noatime"
-        "subvol=dockers"
-        "discard=async"
-      ];
-    };
     "/home/backup" = {
       device = "/dev/disk/by-uuid/BE0C1FAE4B33B9A6";
       fsType = "ntfs";
+      noCheck = true;
       options = [
-      	"noauto"
-      	"x-systemd.automount"
+        "nofail"
+        "x-systemd.automount"
+        "x-systemd.device-timeout=10s"
       ];
     };
     "/home/unsafe" = {
       device = "/dev/disk/by-uuid/4C1C7F941C7F7832";
       fsType = "ntfs";
+      noCheck = true;
       options = [
-      	"noauto"
-      	"x-systemd.automount"
+        "nofail"
+        "x-systemd.automount"
+        "x-systemd.device-timeout=10s"
       ];
     };
   };
   swapDevices = [
     {
-      device = "/swap/swapfile";
+      device = "/swapfile";
       size = 17408;
       priority = 0;
     }

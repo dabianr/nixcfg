@@ -12,6 +12,9 @@
     
   boot.zfs.forceImportRoot = false; # 无 ZFS, 按 26.11 推荐关闭强制导入
 
+  # graphical-desktop 默认拉起语音合成 (含 0.6G 语音库), 桌面不用无障碍朗读则关掉
+  services.speechd.enable = false;
+
   # zram
   boot.kernel.sysctl = {
     "vm.swappiness" = 180;

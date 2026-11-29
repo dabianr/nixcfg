@@ -10,9 +10,6 @@ in {
   options.apps.toolkits.misc.enable = lib.mkEnableOption "misc desktop apps";
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [
-      kdePackages.partitionmanager
-    ];
     # locosend
     networking.firewall = {
       allowedTCPPorts = [53317];
@@ -22,19 +19,19 @@ in {
     home-manager.users.${username} = {
       home.packages = with pkgs; [
         # ── editor ────────────────────────────────────
-        zathura
+        # zathura
         # gimp
         imhex
-        libreoffice-qt
+        # libreoffice-qt
         # kdePackages.calligra
         # onlyoffice-desktopeditors
-        # obsidian
+        obsidian
         # ocamlPackages.cpdf
-        krita
-        blender
+        # krita
+        # blender
         # ── stream ────────────────────────────────────
-        # moonlight-qt
-        obs-studio
+        # 不要浏览器源, 省掉 cef (0.4G)
+        (obs-studio.override {browserSupport = false;})
         # showmethekey
         vlc
 
@@ -56,13 +53,8 @@ in {
         openssl
         xeyes
 
-        # ── archive ───────────────────────────────────
-        _7zz-rar
-        peazip
-        squashfsTools
-
+        # ── misc ───────────────────────────────────
         bubblewrap
-
         mariadb.client
       ];
     };
