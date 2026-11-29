@@ -15,6 +15,7 @@
     # monitoring.enable = true;
     remote.private = {
       vnc.enable = true;
+      vnc.auto = true;
       streaming.enable = true;
       streaming.moonlight = true;
       streaming.sunshine  = true;
