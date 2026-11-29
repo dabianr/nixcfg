@@ -6,6 +6,11 @@
   ...
 }: let
   cfg = config.apps.services.remote.private.vnc;
+  # easytier.ipv4 是 CIDR (10.144.144.1/24)，--listen 只要裸地址
+  etIp =
+    if config.apps.services.remote.private.easytier.ipv4 == null
+    then "127.0.0.1"
+    else lib.head (lib.splitString "/" config.apps.services.remote.private.easytier.ipv4);
 in {
   options.apps.services.remote.private.vnc.enable =
     lib.mkEnableOption "wayvnc + novnc";
@@ -46,13 +51,13 @@ in {
       };
 
       systemd.services.novnc = {
-        description = "noVNC proxy 127.0.0.1:6080 -> 127.0.0.1:5900";
+        description = "noVNC proxy ${etIp}:6080 -> 127.0.0.1:5900";
         wantedBy = [ "multi-user.target" ];
-        after = [ "network.target" ];
+        after = [ "network.target" "easytier-default.service" ];
         # novnc 启动脚本用 ps 做存活检查, 默认 service PATH 里没有 procps
         path = [ pkgs.procps ];
         serviceConfig = {
-          ExecStart = "${lib.getExe pkgs.novnc} --vnc 127.0.0.1:5900 --listen 127.0.0.1:6080";
+          ExecStart = "${lib.getExe pkgs.novnc} --vnc 127.0.0.1:5900 --listen ${etIp}:6080";
           Restart = "on-failure";
         };
       };
