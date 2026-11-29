@@ -3,7 +3,6 @@
   ...
 }: {
   boot = {
-    # 内核随 flake.nix 里 nixpkgs-unstable 的 pin (linux-zen 7.2.11)
     kernelPackages = pkgs.linuxKernel.packages.linux_zen;
 
 

@@ -3,7 +3,7 @@
 default = "grok-latest"
 
 [model.grok-latest]
-model = "~x-ai/grok-latest"          # 正确写法（带 ~）
+model = "~x-ai/grok-latest"
 base_url = "https://openrouter.ai/api/v1"
 name = "Grok Latest"
 env_key = "OPENROUTER_API_KEY"

@@ -21,7 +21,6 @@
       easytier ={
         enable = true;
         ipv4 = "10.144.144.1/24";
-        # 入口机: 把这个节点通过 CF Tunnel 暴露成 wss 中继
         relayDomain = "app.bigdogbarks.top";
       };
     };

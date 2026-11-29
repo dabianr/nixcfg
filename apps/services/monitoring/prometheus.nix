@@ -16,8 +16,6 @@ in {
   };
 
   config = lib.mkIf (cfg.enable && config.apps.services.monitoring.k3s.enable) {
-    # chart 在 build 时拉取并锁 hash, 由 k3s helm-controller 部署, 不再开机跑 helm。
-    # 首次从旧的 systemd+helm 方案迁移: 先 `helm -n monitoring uninstall kube-prometheus-stack` 再 rebuild。
     services.k3s.autoDeployCharts.kube-prometheus-stack = {
       name = "kube-prometheus-stack";
       repo = "https://prometheus-community.github.io/helm-charts";

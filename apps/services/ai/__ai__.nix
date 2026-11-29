@@ -6,7 +6,7 @@
   ...
 }: let
   cfg = config.apps.services.ai;
-  # 注入 api-key-env 后进入当前登录壳 (fish/zsh/...)
+
   apiEnv = pkgs.writeShellScriptBin "apienv" ''
     set -euo pipefail
     set -a
